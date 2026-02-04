@@ -29,8 +29,14 @@
                 "type": "textfield"
             },
             {
-                "type" : "header",
+                "type": "header",
                 "label": "IntlTelInput Options"
+            },
+            {
+                "name": "NumberPlaceholder",
+                "label": "Number Placeholder",
+                "type": "textfield",
+                "description": "The placeholder to be used to replace the default phone number placeholder."
             },
             {
                 "name": "searchPlaceholder",
@@ -85,7 +91,7 @@
                 ]
             },
             {
-                "type" : "header",
+                "type": "header",
                 "label": "Other Options"
             },
             {

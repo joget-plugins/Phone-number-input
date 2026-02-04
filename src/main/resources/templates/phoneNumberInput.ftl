@@ -64,10 +64,6 @@
     </style>
 
     <label field-tooltip="${elementParamName!}" class="label" for="${elementParamName!}">${element.properties.label} <span class="form-cell-validator">${decoration}</span><#if error??> <span class="form-error-message">${error}</span></#if></label>
-    <#if element.properties.readonly! == 'true'>
-        <div class="form-cell-value"><span>${value!?html}</span></div>
-        <input id="${elementParamName!}" name="${elementParamName!}" type="hidden" value="${value!?html}" />
-    <#else>
         <input id="${elementParamName!}_iti_input" type="tel" placeholder="${element.properties.placeholder!?html}" value="${value!?html}" <#if error??>class="form-error-cell"</#if> />
         <input id="${elementParamName!}" name="${elementParamName!}" class="textfield_${element.properties.elementUniqueKey!}" type="hidden" value="${value!?html}" />
         
@@ -80,7 +76,7 @@
                     countrySearch: true,
                     useFullscreenPopup: ${(element.properties.useFullscreenPopup! == 'true')?c},
                     showFlags: ${(element.properties.showFlags! == 'true')?c},
-                    disabled: ${(element.properties.readonly! == 'true')?c},
+                    allowDropdown: !${(element.properties.readonly! == 'true')?c},
                     i18n: {
                         searchPlaceholder: "${(element.properties.searchPlaceholder?has_content)?then(element.properties.searchPlaceholder, 'Recherche de pays')}",
                         noCountrySelected: "Selectionner un pays",
@@ -108,58 +104,85 @@
                 
                 var iti = window.intlTelInput(input, options);
 
+                iti.setDisabled(${(element.properties.readonly! == 'true')?c});
+
                 // --- Padding Fix ---
                 var fixPadding = function() {
                     // Get the padding calculated by the library (it sets it on the style attribute)
                     var padding = input.style.paddingLeft;
                     if (padding && padding !== '0px') {
                         // Force it with !important to override any external CSS
+                        const minPadding = 87;
+                        let paddingValue = parseInt(padding.replace('px', ''));
+                        const countryContainer = $(input).parents('.iti').find('.iti__country-container').get(0);
+                        if (countryContainer) {
+                            const countryWidth = countryContainer.offsetWidth;
+                            paddingValue = countryWidth + 5;
+                        }
+                        if (paddingValue <= 84 || paddingValue > 120) {
+                            paddingValue = minPadding;
+                        }
+                        padding = paddingValue + 'px';
                         input.style.setProperty('padding-left', padding, 'important');
                     }
                 };
 
-                // Listen to multiple events to ensure padding is always correct
-                input.addEventListener('countrychange', fixPadding);
-                input.addEventListener('input', fixPadding);
-                input.addEventListener('focus', fixPadding);
-                input.addEventListener('blur', fixPadding);
-                
-                // Also observe style attribute changes
-                var observer = new MutationObserver(function(mutations) {
-                    mutations.forEach(function(mutation) {
-                        if (mutation.attributeName === "style") {
-                            var currentPadding = input.style.paddingLeft;
-                            // Only apply if it's not already !important (to avoid infinite loop if we were checking that)
-                            // But here we just re-apply if it looks like the library touched it.
-                            // To be safe, we just call fixPadding but we need to be careful of loops.
-                            // Actually, the library sets style="padding-left: ...". 
-                            // If we setProperty(..., 'important'), it changes the style attribute again.
-                            // So we need to check if it's already important.
-                            if (input.style.getPropertyPriority('padding-left') !== 'important') {
-                                fixPadding();
-                            }
-                        }
-                    });
-                });
-                observer.observe(input, { attributes: true });
-                
-                // Initial fix
-                setTimeout(fixPadding, 100);
+                const updatePlaceholder = function() {
+                    <#if element.properties.NumberPlaceholder!?has_content>
+                    setTimeout(()=> {
+                        input.placeholder = input.placeholder.replace(/\d/g, "${element.properties.NumberPlaceholder!}");
+                    }, 10);
+                    </#if>
+                };
 
-                // --- Value Update ---
-                const hiddenInput = document.querySelector("#${elementParamName!}");
-                input.addEventListener('blur', function() {
-                    if (iti.isValidNumber()) {
-                        hiddenInput.value = iti.getNumber();
-                    }
-                });
-                
-                $(input).closest("form").submit(function() {
-                     if (iti.isValidNumber()) {
-                        hiddenInput.value = iti.getNumber();
-                    }
-                });
+                // Initial fix
+                setTimeout((fixPadding), 100);
+                setTimeout(updatePlaceholder, 1000);
+
+                <#if (element.properties.readonly! != 'true')>
+                    // Listen to multiple events to ensure padding is always correct
+                    input.addEventListener('countrychange', ()=> {
+                        updatePlaceholder();
+                        fixPadding();
+                    });
+                    input.addEventListener('input', fixPadding);
+                    input.addEventListener('focus', fixPadding);
+                    input.addEventListener('blur', fixPadding);
+                    
+                    // Also observe style attribute changes
+                    var observer = new MutationObserver(function(mutations) {
+                        mutations.forEach(function(mutation) {
+                            if (mutation.attributeName === "style") {
+                                var currentPadding = input.style.paddingLeft;
+                                // Only apply if it's not already !important (to avoid infinite loop if we were checking that)
+                                // But here we just re-apply if it looks like the library touched it.
+                                // To be safe, we just call fixPadding but we need to be careful of loops.
+                                // Actually, the library sets style="padding-left: ...". 
+                                // If we setProperty(..., 'important'), it changes the style attribute again.
+                                // So we need to check if it's already important.
+                                if (input.style.getPropertyPriority('padding-left') !== 'important') {
+                                    fixPadding();
+                                }
+                            }
+                        });
+                    });
+                    observer.observe(input, { attributes: true });
+
+                    // --- Value Update ---
+                    const hiddenInput = document.querySelector("#${elementParamName!}");
+                    input.addEventListener('blur', function() {
+                        // if (iti.isValidNumber()) {
+                            hiddenInput.value = iti.getNumber();
+                        // }
+                    });
+                    
+                    $(input).closest("form").submit(function() {
+                        // if (iti.isValidNumber()) {
+                            hiddenInput.value = iti.getNumber();
+                        // }
+                    });
+                </#if>
             });
         </script>
-    </#if>
+    <#--  </#if>  -->
 </div>
