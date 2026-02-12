@@ -5,7 +5,7 @@
     <style>
         /* Container and Input Styling */
         .iti {
-            width: 68%;
+            flex: 1;
             margin-bottom: 10px;
             --iti-path-flags-1x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/flags.webp');
             --iti-path-flags-2x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/flags@2x.webp');
@@ -119,7 +119,7 @@
                             const countryWidth = countryContainer.offsetWidth;
                             paddingValue = countryWidth + 5;
                         }
-                        if (paddingValue <= 84 || paddingValue > 120) {
+                        if (paddingValue <= 60 || paddingValue > 120) {
                             paddingValue = minPadding;
                         }
                         padding = paddingValue + 'px';
