@@ -104,7 +104,75 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
         return AppUtil.readPluginResource(getClass().getName(), "/properties/phoneNumberInput.json",
                 new Object[] { encryption }, true, "message/form/TextField");
     }
+    /**
+     * Full phone validation using the exact same library as intl-tel-input
+     * Returns null if valid, otherwise returns the French error message
+     */
+    public String validatePhoneNumber(String fullE164Number) {
+        if (fullE164Number == null || fullE164Number.trim().isEmpty()) {
+            return null; // empty is allowed
+        }
+        
+        String phone = fullE164Number.trim();
+        
+        com.google.i18n.phonenumbers.PhoneNumberUtil phoneUtil = 
+            com.google.i18n.phonenumbers.PhoneNumberUtil.getInstance();
+        
+        try {
+            com.google.i18n.phonenumbers.Phonenumber.PhoneNumber parsed = 
+                phoneUtil.parse(phone, null);
+            
+            if (phoneUtil.isValidNumber(parsed)) {
+                return null; // valid
+            }
+            
+            com.google.i18n.phonenumbers.PhoneNumberUtil.ValidationResult reason = 
+                phoneUtil.isPossibleNumberWithReason(parsed);
+            
+            switch (reason) {
+                case INVALID_COUNTRY_CODE:
+                    return "Code pays invalide. Veuillez sélectionner un pays valide.";
+                case TOO_SHORT:
+                    return "Le numéro est trop court pour ce pays.";
+                case TOO_LONG:
+                    return "Le numéro est trop long pour ce pays.";
+                case INVALID_LENGTH:
+                    return "La longueur du numéro est incorrecte pour ce pays.";
+                default:
+                    return "Le numéro de téléphone n’est pas valide pour ce pays.";
+            }
+        } catch (com.google.i18n.phonenumbers.NumberParseException e) {
+            return "Le numéro de téléphone n’est pas valide pour ce pays.";
+        }
+    }
+    
+    /**
+     * Built-in validation (called automatically by Joget)
+     * No more BeanShell validator needed!
+     */
+    @Override
+    public Boolean selfValidate(FormData formData) {
+        String LOG_CLASS = "PhoneNumberInput";
 
+        String id = FormUtil.getElementParameterName(this);
+        String[] values = FormUtil.getElementPropertyValues(this, formData);
+
+        // Empty value is allowed (same as your JavaScript)
+        if (values == null || values.length == 0 || values[0] == null || values[0].trim().isEmpty()) {
+            return true;
+        }
+
+        String phoneNumber = values[0].trim();
+        String errorMsg = validatePhoneNumber(phoneNumber);
+
+        if (errorMsg != null) {
+            formData.addFormError(id, errorMsg);
+            return false;
+        }
+
+
+        return true;
+    }
     @Override
     public String getFormBuilderCategory() {
         return FormBuilderPalette.CATEGORY_GENERAL;
