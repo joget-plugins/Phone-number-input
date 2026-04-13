@@ -1,83 +1,115 @@
 <div class="form-cell" ${elementMetaData!}>
     <link rel="stylesheet" href="${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/intlTelInput.css">
     <script type="text/javascript" src="${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/intlTelInput.min.js"></script>
-
     <style>
-        /* Wrapper */
-        .phone-wrap-${element.properties.elementUniqueKey!} {
+        .ph-field-${element.properties.elementUniqueKey!} {
             position: relative;
             width: 70%;
         }
 
-        /* Library Container */
-        .phone-wrap-${element.properties.elementUniqueKey!} .iti {
+        .ph-field-${element.properties.elementUniqueKey!} .iti {
             width: 100%;
             display: block;
-
             --iti-path-flags-1x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/flags.webp');
             --iti-path-flags-2x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/flags@2x.webp');
             --iti-path-globe-1x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/globe.webp');
             --iti-path-globe-2x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/globe@2x.webp');
         }
 
-        /* ----------------------------------------------------
-           INPUT FIELD (MATCH JOGET EXACTLY)
-           ---------------------------------------------------- */
-        .phone-wrap-${element.properties.elementUniqueKey!} .iti input[type="tel"] {
+        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"] {
             width: 100%;
-            height: 34px; /* EXACT Joget height */
-            padding: 6px 12px; /* EXACT Joget padding */
-            padding-left: 45px; /* space for flag */
-            font-size: 13px; /* Joget font */
-            color: #555;
-            background: #fff;
-            border: 1px solid #ccc; /* Joget border */
-            border-radius: 4px; /* Joget radius */
+            height: 38px;
+            padding: 8px 38px 8px 52px;
+            font-size: 13px;
+            font-family: inherit;
+            color: #2d3748;
+            background: #ffffff;
+            border: 1.5px solid #d1d9e0;
+            border-radius: 6px;
             box-sizing: border-box;
-            line-height: 1.42857143;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        /* Focus (Joget style) */
-        .phone-wrap-${element.properties.elementUniqueKey!} .iti input[type="tel"]:focus {
-            border-color: #66afe9;
+            line-height: 1.5;
             outline: none;
-            box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 6px rgba(102,175,233,.6);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            -webkit-appearance: none;
         }
 
-        /* Error - red border only */
-        .phone-wrap-${element.properties.elementUniqueKey!} .iti input.ph-error {
-            border-color: #d9534f !important;
+        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"]::placeholder {
+            color: #a0aec0;
         }
 
-        /* ----------------------------------------------------
-           MESSAGE BOX
-           ---------------------------------------------------- */
-        .ph-msg-box-${element.properties.elementUniqueKey!} {
-            position: absolute;
-            bottom: 2px;
-            right: 8px;
-            z-index: 10;
+        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+            background: #fafcff;
+        }
+
+        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"].ph-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+        }
+
+        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"].ph-success {
+            border-color: #22c55e !important;
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.1) !important;
+        }
+
+        .ph-field-${element.properties.elementUniqueKey!} .iti__country-container {
+            border-right: 1.5px solid #d1d9e0;
+        }
+
+        .ph-field-${element.properties.elementUniqueKey!} .iti__selected-country {
+            border-radius: 5px 0 0 5px;
+            padding: 0 8px;
+            background: #f8fafc;
+            transition: background 0.15s ease;
+        }
+
+        .ph-field-${element.properties.elementUniqueKey!} .iti__selected-country:hover {
+            background: #eef2f7;
+        }
+
+        .ph-status-${element.properties.elementUniqueKey!} {
             display: none;
-            font-size: 10px;
-            padding: 2px 4px;
-            border-radius: 3px;
-            pointer-events: none;
-            white-space: nowrap;
-            background: rgba(255,255,255,0.9);
-            box-shadow: 0 0 2px rgba(0,0,0,0.1);
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            padding: 3px 0;
+            animation: ph-fade-in-${element.properties.elementUniqueKey!} 0.18s ease;
         }
 
-        .ph-msg-box-${element.properties.elementUniqueKey!}.show {
-            display: block;
+        @keyframes ph-fade-in-${element.properties.elementUniqueKey!} {
+            from { opacity: 0; transform: translateY(-3px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .ph-msg-box-${element.properties.elementUniqueKey!}.error {
-            color: #d9534f;
+        .ph-status-${element.properties.elementUniqueKey!}.show {
+            display: flex;
         }
 
-        .ph-msg-box-${element.properties.elementUniqueKey!}.success {
-            color: #5cb85c;
+        .ph-status-${element.properties.elementUniqueKey!}.error {
+            color: #dc2626;
+        }
+
+        .ph-status-${element.properties.elementUniqueKey!}.success {
+            color: #16a34a;
+        }
+
+        .ph-status-${element.properties.elementUniqueKey!} .ph-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .ph-status-${element.properties.elementUniqueKey!}.error .ph-dot {
+            background: #dc2626;
+        }
+
+        .ph-status-${element.properties.elementUniqueKey!}.success .ph-dot {
+            background: #16a34a;
         }
     </style>
 
@@ -85,35 +117,36 @@
         ${element.properties.label} <span class="form-cell-validator">${decoration}</span>
     </label>
 
-    <!-- === Wrapper that makes the field size match Joget exactly === -->
-    <div class="phone-wrap-${element.properties.elementUniqueKey!}">
-        <div class="phone-input-wrapper" style="position:relative;">
-
-            <!-- The Visible Input -->
-            <input id="${elementParamName!}_iti_input" type="tel"
+    <div class="ph-field-${element.properties.elementUniqueKey!}">
+        <div style="position:relative;">
+            <input id="${elementParamName!}_iti_input"
+                   type="tel"
                    placeholder="${element.properties.placeholder!?html}"
                    value="${value!?html}" />
 
-            <!-- The Hidden Input storing the E.164 value -->
-            <input id="${elementParamName!}" name="${elementParamName!}"
-                   class="textfield_${element.properties.elementUniqueKey!}" type="hidden" value="${value!?html}" />
+            <input id="${elementParamName!}"
+                   name="${elementParamName!}"
+                   class="textfield_${element.properties.elementUniqueKey!}"
+                   type="hidden"
+                   value="${value!?html}" />
 
-            <!-- Hidden Country Code Field -->
-            <input id="${elementParamName!}_country" name="${elementParamName!}_country" type="hidden" value="" />
+            <input id="${elementParamName!}_country"
+                   name="${elementParamName!}_country"
+                   type="hidden"
+                   value="" />
+        </div>
 
-            <!-- The Status Message Box -->
-            <div id="${elementParamName!}_msg_box" class="ph-msg-box-${element.properties.elementUniqueKey!}">
-                <!-- Icon and Text injected via JS -->
-            </div>
-
+        <div id="${elementParamName!}_status"
+             class="ph-status-${element.properties.elementUniqueKey!}">
+            <span class="ph-dot"></span>
+            <span class="ph-status-text"></span>
         </div>
     </div>
 
     <script type="text/javascript">
     (function(){
-
         /* ----------------------------------------------------------------
-           French Messages (original escaped encoding - no symbols)
+           Original French Messages with proper escaped encoding
         ---------------------------------------------------------------- */
         var MSG = {
             0: "Le num\u00e9ro de t\u00e9l\u00e9phone n\u2019est pas valide pour ce pays.",
@@ -124,34 +157,32 @@
             OK: "Valide \u2713"
         };
 
-        /* ----------------------------------------------------------------
-           Initialization
-        ---------------------------------------------------------------- */
         function init() {
-            var ukey = "${element.properties.elementUniqueKey!}";
             var pname = "${elementParamName!}";
-
             var telEl = document.getElementById(pname + "_iti_input");
             var hidEl = document.getElementById(pname);
             var cntryEl = document.getElementById(pname + "_country");
-            var msgBoxEl = document.getElementById(pname + "_msg_box");
+            var statusEl = document.getElementById(pname + "_status");
+            var statusText = statusEl ? statusEl.querySelector(".ph-status-text") : null;
 
-            if (!telEl) { return; }
+            if (!telEl || !hidEl) { return; }
 
             var hasServerError = <#if error??>true<#else>false</#if>;
             var serverErrorMsg = <#if error??>"${error!?js_string}"<#else>""</#if>;
+            var initialValue = telEl.value.trim();
+            var isReady = false;
 
             var opts = {
                 separateDialCode : true,
                 countrySearch : true,
                 autoPlaceholder : "aggressive",
                 formatAsYouType : true,
-                useFullscreenPopup: ${(element.properties.useFullscreenPopup! == 'true')?c},
+                useFullscreenPopup : ${(element.properties.useFullscreenPopup! == 'true')?c},
                 showFlags : ${(element.properties.showFlags! == 'true')?c},
                 allowDropdown : !${(element.properties.readonly! == 'true')?c},
                 i18n: {
-                    searchPlaceholder: "${(element.properties.searchPlaceholder?has_content)?then(element.properties.searchPlaceholder, 'Recherche de pays')}",
-                    noCountrySelected: "Sélectionner un pays"
+                    searchPlaceholder : "${(element.properties.searchPlaceholder?has_content)?then(element.properties.searchPlaceholder, 'Recherche de pays')}",
+                    noCountrySelected : "S\u00e9lectionner un pays"
                 }
             };
 
@@ -161,6 +192,7 @@
             <#if element.properties.onlyCountries!?has_content>
             opts.onlyCountries = "${element.properties.onlyCountries}".split(",");
             </#if>
+
             opts.excludeCountries = ["il"];
             <#if element.properties.excludeCountries!?has_content>
             opts.excludeCountries = opts.excludeCountries.concat("${element.properties.excludeCountries}".split(","));
@@ -173,23 +205,29 @@
             iti.setDisabled(${(element.properties.readonly! == 'true')?c});
 
             function clearUI() {
-                telEl.classList.remove("ph-error");
-                msgBoxEl.classList.remove("show", "error", "success");
-                msgBoxEl.innerHTML = "";
+                telEl.classList.remove("ph-error", "ph-success");
+                if (statusEl) {
+                    statusEl.classList.remove("show", "error", "success");
+                    if (statusText) statusText.textContent = "";
+                }
             }
 
             function showError(txt) {
                 clearUI();
                 telEl.classList.add("ph-error");
-                msgBoxEl.classList.add("show", "error");
-                msgBoxEl.innerHTML = txt;
+                if (statusEl && statusText) {
+                    statusEl.classList.add("show", "error");
+                    statusText.textContent = txt;
+                }
             }
 
             function showSuccess(txt) {
                 clearUI();
-                // NO border change → looks exactly like the Email field
-                msgBoxEl.classList.add("show", "success");
-                msgBoxEl.innerHTML = txt;
+                telEl.classList.add("ph-success");
+                if (statusEl && statusText) {
+                    statusEl.classList.add("show", "success");
+                    statusText.textContent = txt;
+                }
             }
 
             function syncHidden() {
@@ -199,90 +237,130 @@
                 cntryEl.value = (cd && cd.iso2) ? cd.iso2 : "";
             }
 
-            function fixPad() {
-                var cc = telEl.closest(".iti");
-                if (cc) {
-                    var btn = cc.querySelector(".iti__country-container");
-                    if (btn) {
-                        var w = btn.offsetWidth;
-                        if (w > 30) {
-                            telEl.style.setProperty("padding-left", (w + 10) + "px", "important");
-                        }
-                    }
+            function adjustPadding() {
+                var container = telEl.closest(".iti");
+                if (!container) return;
+                var btn = container.querySelector(".iti__country-container");
+                if (!btn) return;
+
+                void btn.offsetWidth;   // force reflow
+                var w = btn.offsetWidth;
+                if (w > 30) {
+                    telEl.style.setProperty("padding-left", (w + 12) + "px", "important");
                 }
             }
 
-            setTimeout(fixPad, 50);
-            setTimeout(fixPad, 500);
+            function ensurePadding() {
+                adjustPadding();
+                requestAnimationFrame(adjustPadding);
+                setTimeout(adjustPadding, 80);
+            }
 
-            var utilsReady = false;
-            iti.promise.then(function(){ utilsReady = true; }).catch(function(){});
+            function initResizeObserver() {
+                var container = telEl.closest(".iti");
+                if (!container) return;
+                var btn = container.querySelector(".iti__country-container");
+                if (!btn) return;
+                var ro = new ResizeObserver(() => ensurePadding());
+                ro.observe(btn);
+            }
+
+            function ensureFilledState() {
+                var container = telEl.closest(".iti");
+                if (!container) return;
+                if (telEl.value.trim() && !container.classList.contains("is-filled")) {
+                    container.classList.add("is-filled");
+                } else if (!telEl.value.trim() && container.classList.contains("is-filled")) {
+                    container.classList.remove("is-filled");
+                }
+            }
 
             function validate() {
                 var v = telEl.value.trim();
-                if (!v) {
-                    clearUI();
-                    return;
-                }
-                if (!utilsReady) return;
-
+                if (!v) { clearUI(); return; }
+                if (!isReady) return;
                 if (iti.isValidNumber()) {
                     showSuccess(MSG.OK);
                 } else {
                     var code = iti.getValidationError();
-                    var errMsg = (MSG[code] !== undefined) ? MSG[code] : MSG[0];
-                    showError(errMsg);
+                    showError((MSG[code] !== undefined) ? MSG[code] : MSG[0]);
                 }
             }
 
-            iti.promise.then(function(){
-                utilsReady = true;
+            function handleReady() {
+                if (isReady) return;
+                isReady = true;
+
+                if (initialValue) {
+                    iti.setNumber(initialValue);        // set the number
+                    // Force formatting + separation immediately (this was the missing piece)
+                    setTimeout(function(){
+                        telEl.dispatchEvent(new Event('input', { bubbles: true }));
+                        ensurePadding();
+                    }, 10);
+                }
+
+                ensurePadding();
+                ensureFilledState();
                 syncHidden();
+
+                // Extra safety for pre-filled formatting
+                requestAnimationFrame(() => {
+                    if (initialValue) telEl.dispatchEvent(new Event('input', { bubbles: true }));
+                    ensurePadding();
+                });
+                setTimeout(() => {
+                    if (initialValue) telEl.dispatchEvent(new Event('input', { bubbles: true }));
+                    ensurePadding();
+                }, 120);
 
                 if (hasServerError) {
                     showError(serverErrorMsg);
-                } else if (telEl.value.trim() !== "") {
+                } else if (initialValue) {
                     validate();
                 }
-            }).catch(function(){});
+            }
+
+            initResizeObserver();
+            iti.promise.then(handleReady).catch(function(){});
 
             <#if (element.properties.readonly! != 'true')>
-
             telEl.addEventListener("input", function(){
-                fixPad();
+                ensurePadding();
+                ensureFilledState();
                 if (hasServerError) hasServerError = false;
                 validate();
-            });
+            }, false);
 
             telEl.addEventListener("blur", function(){
-                fixPad();
+                ensurePadding();
+                ensureFilledState();
                 validate();
                 syncHidden();
-            });
+            }, false);
 
             telEl.addEventListener("countrychange", function(){
-                fixPad();
-                cntryEl.value = (iti.getSelectedCountryData() || {}).iso2 || "";
-                if (telEl.value.trim() !== "") { validate(); }
-            });
+                ensurePadding();
+                ensureFilledState();
+                var cd = iti.getSelectedCountryData();
+                cntryEl.value = (cd && cd.iso2) ? cd.iso2 : "";
+                if (telEl.value.trim()) { validate(); }
+            }, false);
 
             var mo = new MutationObserver(function(muts){
                 muts.forEach(function(m){
                     if (m.attributeName === "style" &&
                         telEl.style.getPropertyPriority("padding-left") !== "important") {
-                        fixPad();
+                        ensurePadding();
                     }
                 });
             });
-            mo.observe(telEl, { attributes: true });
+            mo.observe(telEl, { attributes: true, attributeFilter: ["style"] });
 
             var formEl = telEl.closest("form") || telEl.form;
             if (formEl) {
-                formEl.addEventListener("submit", function(){
-                    syncHidden();
-                }, true);
+                formEl.addEventListener("submit", function(){ syncHidden(); }, true);
             }
-
             </#if>
         }
 
@@ -291,8 +369,6 @@
         } else {
             init();
         }
-
     })();
     </script>
-
 </div>
