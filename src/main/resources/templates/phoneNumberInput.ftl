@@ -1,13 +1,10 @@
 <div class="form-cell" ${elementMetaData!}>
     <link rel="stylesheet" href="${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/intlTelInput.css">
+    <link rel="stylesheet" href="${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/phone-number-input.css">
     <script type="text/javascript" src="${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/intlTelInput.min.js"></script>
-    <style>
-        .ph-field-${element.properties.elementUniqueKey!} {
-            position: relative;
-            width: 70%;
-        }
 
-        .ph-field-${element.properties.elementUniqueKey!} .iti {
+    <style>
+        .ph-field-container .iti {
             width: 100%;
             display: block;
             --iti-path-flags-1x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/flags.webp');
@@ -15,109 +12,14 @@
             --iti-path-globe-1x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/globe.webp');
             --iti-path-globe-2x: url('${request.contextPath}/plugin/org.joget.plugin.melkart.PhoneNumberInput/intl-tel-input/img/globe@2x.webp');
         }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"] {
-            width: 100%;
-            height: 38px;
-            padding: 8px 38px 8px 52px;
-            font-size: 13px;
-            font-family: inherit;
-            color: #2d3748;
-            background: #ffffff;
-            border: 1.5px solid #d1d9e0;
-            border-radius: 6px;
-            box-sizing: border-box;
-            line-height: 1.5;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-            -webkit-appearance: none;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"]::placeholder {
-            color: #a0aec0;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"]:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
-            background: #fafcff;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"].ph-error {
-            border-color: #ef4444 !important;
-            box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti input[type="tel"].ph-success {
-            border-color: #22c55e !important;
-            box-shadow: 0 0 0 3px rgba(34,197,94,0.1) !important;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti__country-container {
-            border-right: 1.5px solid #d1d9e0;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti__selected-country {
-            border-radius: 5px 0 0 5px;
-            padding: 0 8px;
-            background: #f8fafc;
-            transition: background 0.15s ease;
-        }
-
-        .ph-field-${element.properties.elementUniqueKey!} .iti__selected-country:hover {
-            background: #eef2f7;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!} {
-            display: none;
-            align-items: center;
-            gap: 5px;
-            margin-top: 4px;
-            font-size: 11.5px;
-            font-weight: 500;
-            letter-spacing: 0.01em;
-            padding: 3px 0;
-            animation: ph-fade-in-${element.properties.elementUniqueKey!} 0.18s ease;
-        }
-
-        @keyframes ph-fade-in-${element.properties.elementUniqueKey!} {
-            from { opacity: 0; transform: translateY(-3px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!}.show {
-            display: flex;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!}.error {
-            color: #dc2626;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!}.success {
-            color: #16a34a;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!} .ph-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!}.error .ph-dot {
-            background: #dc2626;
-        }
-
-        .ph-status-${element.properties.elementUniqueKey!}.success .ph-dot {
-            background: #16a34a;
-        }
     </style>
 
     <label field-tooltip="${elementParamName!}" class="label" for="${elementParamName!}_iti_input">
         ${element.properties.label} <span class="form-cell-validator">${decoration}</span>
+        <#if error??> <span class="form-error-message">${error}</span></#if>
     </label>
 
-    <div class="ph-field-${element.properties.elementUniqueKey!}">
+    <div class="ph-field-container" id="ph_container_${element.properties.elementUniqueKey!}">
         <div style="position:relative;">
             <input id="${elementParamName!}_iti_input"
                    type="tel"
@@ -137,7 +39,7 @@
         </div>
 
         <div id="${elementParamName!}_status"
-             class="ph-status-${element.properties.elementUniqueKey!}">
+             class="ph-status">
             <span class="ph-dot"></span>
             <span class="ph-status-text"></span>
         </div>

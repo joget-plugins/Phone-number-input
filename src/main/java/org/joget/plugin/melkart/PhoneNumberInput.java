@@ -11,7 +11,13 @@ import org.joget.apps.form.model.FormRowSet;
 import org.joget.apps.form.service.FormUtil;
 import org.joget.commons.util.SecurityUtil;
 
+import com.google.i18n.phonenumbers.NumberParseException;
+import com.google.i18n.phonenumbers.PhoneNumberUtil;
+import com.google.i18n.phonenumbers.Phonenumber;
+
 public class PhoneNumberInput extends Element implements FormBuilderPaletteElement {
+    private final static String MESSAGE_PATH = "messages/PhoneNumberInput";
+
 
     @Override
     public String getName() {
@@ -56,13 +62,10 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
     @Override
     public FormRowSet formatData(FormData formData) {
         FormRowSet rowSet = null;
-
-        // get value
         String id = getPropertyString(FormUtil.PROPERTY_ID);
         if (id != null) {
             String value = FormUtil.getElementPropertyValue(this, formData);
             if (value != null) {
-
                 if (!FormUtil.isReadonly(this, formData) && "true".equalsIgnoreCase(getPropertyString("encryption"))) {
                     value = SecurityUtil.encrypt(value);
                 }
@@ -74,7 +77,6 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
                 rowSet.add(result);
             }
         }
-
         return rowSet;
     }
 
@@ -100,10 +102,9 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
             encryption = ",{name : 'encryption', label : '@@form.textfield.encryption@@', type : 'checkbox', value : 'false', ";
             encryption += "options : [{value : 'true', label : '' }]}";
         }
-
-        return AppUtil.readPluginResource(getClass().getName(), "/properties/phoneNumberInput.json",
-                new Object[] { encryption }, true, "message/form/TextField");
+        return AppUtil.readPluginResource(getClass().getName(), "/properties/phoneNumberInput.json", new Object[] { encryption }, true, MESSAGE_PATH);
     }
+
     /**
      * Full phone validation using the exact same library as intl-tel-input
      * Returns null if valid, otherwise returns the French error message
@@ -115,19 +116,16 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
         
         String phone = fullE164Number.trim();
         
-        com.google.i18n.phonenumbers.PhoneNumberUtil phoneUtil = 
-            com.google.i18n.phonenumbers.PhoneNumberUtil.getInstance();
+        PhoneNumberUtil phoneUtil = PhoneNumberUtil.getInstance();
         
         try {
-            com.google.i18n.phonenumbers.Phonenumber.PhoneNumber parsed = 
-                phoneUtil.parse(phone, null);
+            Phonenumber.PhoneNumber parsed = phoneUtil.parse(phone, null);
             
             if (phoneUtil.isValidNumber(parsed)) {
                 return null; // valid
             }
             
-            com.google.i18n.phonenumbers.PhoneNumberUtil.ValidationResult reason = 
-                phoneUtil.isPossibleNumberWithReason(parsed);
+            PhoneNumberUtil.ValidationResult reason = phoneUtil.isPossibleNumberWithReason(parsed);
             
             switch (reason) {
                 case INVALID_COUNTRY_CODE:
@@ -141,7 +139,7 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
                 default:
                     return "Le numéro de téléphone n’est pas valide pour ce pays.";
             }
-        } catch (com.google.i18n.phonenumbers.NumberParseException e) {
+        } catch (NumberParseException e) {
             return "Le numéro de téléphone n’est pas valide pour ce pays.";
         }
     }
@@ -152,8 +150,6 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
      */
     @Override
     public Boolean selfValidate(FormData formData) {
-        String LOG_CLASS = "PhoneNumberInput";
-
         String id = FormUtil.getElementParameterName(this);
         String[] values = FormUtil.getElementPropertyValues(this, formData);
 
@@ -169,10 +165,9 @@ public class PhoneNumberInput extends Element implements FormBuilderPaletteEleme
             formData.addFormError(id, errorMsg);
             return false;
         }
-
-
         return true;
     }
+
     @Override
     public String getFormBuilderCategory() {
         return FormBuilderPalette.CATEGORY_GENERAL;
