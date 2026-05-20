@@ -33,10 +33,10 @@
                 "label": "IntlTelInput Options"
             },
             {
-                "name": "NumberPlaceholder",
-                "label": "Number Placeholder",
+                "name": "customPlaceholder",
+                "label": "Custom Placeholder",
                 "type": "textfield",
-                "description": "The placeholder to be used to replace the default phone number placeholder."
+                "description": "Customise the auto-generated placeholder to be used to replace the default phone number placeholder."
             },
             {
                 "name": "searchPlaceholder",
@@ -44,6 +44,20 @@
                 "type": "textfield",
                 "default": "Recherche de pays",
                 "value": "Recherche de pays"
+            },
+            {
+                "name": "strictMode",
+                "label": "Strict Mode",
+                "type": "checkbox",
+                "description": "As the user types in the input, ignore irrelevant characters and cap the number at the maximum valid length.",
+                "default": "true",
+                "value": "true",
+                "options": [
+                    {
+                        "value": "true",
+                        "label": ""
+                    }
+                ]
             },
             {
                 "name": "showFlags",

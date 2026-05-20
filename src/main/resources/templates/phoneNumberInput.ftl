@@ -172,11 +172,19 @@
             var initialValue = telEl.value.trim();
             var isReady = false;
 
+
+            let customPlaceholder = null;
+            <#if element.properties.customPlaceholder!?has_content>
+            customPlaceholder = (exampleNumber) => exampleNumber ? exampleNumber.replace(/\d/g, '${element.properties.customPlaceholder}') : 'Entrer un numéro de téléphone';
+            </#if>
+
             var opts = {
                 separateDialCode : true,
+                strictMode : ${(element.properties.strictMode! == 'true')?c},
                 countrySearch : true,
                 autoPlaceholder : "aggressive",
                 formatAsYouType : true,
+                customPlaceholder,
                 useFullscreenPopup : ${(element.properties.useFullscreenPopup! == 'true')?c},
                 showFlags : ${(element.properties.showFlags! == 'true')?c},
                 allowDropdown : !${(element.properties.readonly! == 'true')?c},
@@ -189,6 +197,7 @@
             <#if element.properties.initialCountry!?has_content>
             opts.initialCountry = "${element.properties.initialCountry}";
             </#if>
+
             <#if element.properties.onlyCountries!?has_content>
             opts.onlyCountries = "${element.properties.onlyCountries}".split(",");
             </#if>
