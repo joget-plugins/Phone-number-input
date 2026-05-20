@@ -48,15 +48,15 @@
     <script type="text/javascript">
     (function(){
         /* ----------------------------------------------------------------
-           Original French Messages with proper escaped encoding
+           Localized messages passed from Java via dataModel
         ---------------------------------------------------------------- */
         var MSG = {
-            0: "Le num\u00e9ro de t\u00e9l\u00e9phone n\u2019est pas valide pour ce pays.",
-            1: "Code pays invalide. Veuillez s\u00e9lectionner un pays valide.",
-            2: "Le num\u00e9ro est trop court pour ce pays.",
-            3: "Le num\u00e9ro est trop long pour ce pays.",
-            4: "La longueur du num\u00e9ro est incorrecte pour ce pays.",
-            OK: "Valide \u2713"
+            0: "${msg_invalid?js_string}",
+            1: "${msg_invalidCountryCode?js_string}",
+            2: "${msg_tooShort?js_string}",
+            3: "${msg_tooLong?js_string}",
+            4: "${msg_invalidLength?js_string}",
+            OK: "${msg_valid?js_string}"
         };
 
         function init() {
@@ -77,7 +77,7 @@
 
             let customPlaceholder = null;
             <#if element.properties.customPlaceholder!?has_content>
-            customPlaceholder = (exampleNumber) => exampleNumber ? exampleNumber.replace(/\d/g, '${element.properties.customPlaceholder}') : 'Entrer un numéro de téléphone';
+            customPlaceholder = (exampleNumber) => exampleNumber ? exampleNumber.replace(/\d/g, '${element.properties.customPlaceholder}') : '${msg_customPlaceholderFallback?js_string}';
             </#if>
 
             var opts = {
@@ -91,8 +91,8 @@
                 showFlags : ${(element.properties.showFlags! == 'true')?c},
                 allowDropdown : !${(element.properties.readonly! == 'true')?c},
                 i18n: {
-                    searchPlaceholder : "${(element.properties.searchPlaceholder?has_content)?then(element.properties.searchPlaceholder, 'Recherche de pays')}",
-                    noCountrySelected : "S\u00e9lectionner un pays"
+                    searchPlaceholder : "${(element.properties.searchPlaceholder?has_content)?then(element.properties.searchPlaceholder, msg_searchPlaceholder)}",
+                    noCountrySelected : "${msg_noCountrySelected?js_string}"
                 }
             };
 

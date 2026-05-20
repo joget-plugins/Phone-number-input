@@ -1,6 +1,6 @@
 [
     {
-        "title": "Phone Number Input",
+        "title": "@@phoneNumberInput.pluginName@@",
         "properties": [
             {
                 "name": "id",
@@ -30,26 +30,26 @@
             },
             {
                 "type": "header",
-                "label": "IntlTelInput Options"
+                "label": "@@phoneNumberInput.IntlTelInputOptions@@"
             },
             {
                 "name": "customPlaceholder",
-                "label": "Custom Placeholder",
+                "label": "@@phoneNumberInput.customPlaceholder@@",
                 "type": "textfield",
-                "description": "Customise the auto-generated placeholder to be used to replace the default phone number placeholder."
+                "description": "@@phoneNumberInput.customPlaceholder.desc@@"
             },
             {
                 "name": "searchPlaceholder",
-                "label": "Search Placeholder",
+                "label": "@@phoneNumberInput.searchPlaceholder@@",
                 "type": "textfield",
                 "default": "Recherche de pays",
                 "value": "Recherche de pays"
             },
             {
                 "name": "strictMode",
-                "label": "Strict Mode",
+                "label": "@@phoneNumberInput.strictMode@@",
                 "type": "checkbox",
-                "description": "As the user types in the input, ignore irrelevant characters and cap the number at the maximum valid length.",
+                "description": "@@phoneNumberInput.strictMode.desc@@",
                 "default": "true",
                 "value": "true",
                 "options": [
@@ -61,7 +61,7 @@
             },
             {
                 "name": "showFlags",
-                "label": "Show Flags",
+                "label": "@@phoneNumberInput.showFlags@@",
                 "type": "checkbox",
                 "default": "true",
                 "value": "true",
@@ -74,26 +74,26 @@
             },
             {
                 "name": "initialCountry",
-                "label": "Initial Country (ISO 2-letter code)",
-                "description": "If set, this country will be initially selected.",
+                "label": "@@phoneNumberInput.initialCountry@@",
+                "description": "@@phoneNumberInput.initialCountry.desc@@",
                 "type": "textfield"
             },
             {
                 "name": "onlyCountries",
-                "label": "Only Countries (ISO 2-letter codes, comma separated)",
-                "description": "If set, only these countries will be shown in the dropdown.",
+                "label": "@@phoneNumberInput.onlyCountries@@",
+                "description": "@@phoneNumberInput.onlyCountries.desc@@",
                 "type": "textfield"
             },
             {
                 "name": "excludeCountries",
-                "label": "Exclude Countries (ISO 2-letter codes, comma separated)",
-                "description": "If set, these countries will not be shown in the dropdown.",
+                "label": "@@phoneNumberInput.excludeCountries@@",
+                "description": "@@phoneNumberInput.excludeCountries.desc@@",
                 "type": "textfield"
             },
             {
                 "name": "useFullscreenPopup",
-                "label": "Use Fullscreen Popup",
-                "description": "If set, the country list will be shown in a fullscreen popup.",
+                "label": "@@phoneNumberInput.useFullscreenPopup@@",
+                "description": "@@phoneNumberInput.useFullscreenPopup.desc@@",
                 "type": "checkbox",
                 "default": "false",
                 "value": "false",
@@ -106,7 +106,7 @@
             },
             {
                 "type": "header",
-                "label": "Other Options"
+                "label": "@@phoneNumberInput.otherOptions@@"
             },
             {
                 "name": "validator",
