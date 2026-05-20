@@ -4,7 +4,7 @@
     <groupId>org.joget.plugin.melkart</groupId>
     <artifactId>phone-number-input</artifactId>
     <packaging>bundle</packaging>
-    <version>1.0.6</version>
+    <version>1.1.0</version>
     <name>phone-number-input</name>
     <url>http://www.joget.org</url>
     <build>
