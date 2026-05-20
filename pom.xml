@@ -80,7 +80,11 @@
             <scope>provided</scope>
         </dependency>
         <!-- Change plugin specific dependencies here -->
-        
+        <dependency>
+        <groupId>com.googlecode.libphonenumber</groupId>
+        <artifactId>libphonenumber</artifactId>
+        <version>8.13.48</version>
+    </dependency>
         <!-- End change plugin specific dependencies here -->
     </dependencies>
     <distributionManagement>
