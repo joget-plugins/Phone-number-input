@@ -8,6 +8,15 @@ A Joget plugin that provides a form field for international phone number input w
 - Real-time phone number validation using libphonenumber
 - Format detection and normalization
 
+#### Select coountry
+![Phone Number Input](screenshots/phone-number-input.png)
+
+#### Validation error
+![Phone Number Input](screenshots/phone-number-input-error.png)
+
+#### Valid phone number
+![Phone Number Input](screenshots/phone-number-input-valid.png)
+
 ## Requirements
 
 - Joget 8.0+
